@@ -212,6 +212,7 @@ macro_rules! arena_allocated_impl_for_stream {
     };
 }
 
+#[cfg(feature = "tls")]
 pub(crate) type NamedTlsStream = NamedTlsStreamTemplate<Stream>;
 
 arena_allocated_impl_for_stream!(ByteStream, ByteStream);

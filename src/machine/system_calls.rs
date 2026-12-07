@@ -3686,7 +3686,8 @@ impl Machine {
         }
         let c = buffer[0] as char;
         let a1 = self.deref_register(1);
-        self.machine_st.unify_char(c, a1);
+        let atom = AtomTable::build_with(&self.machine_st.atom_tbl, &c.to_string());
+        self.machine_st.unify_atom(atom, a1);
 
         Ok(())
     }
@@ -5232,7 +5233,7 @@ impl Machine {
                     Some(result) => {
                         resource_error_call_result!(
                             self.machine_st,
-                            self.machine_st.heap.allocate_cstr(result.as_str())
+                            self.machine_st.heap.allocate_cstr(result.as_bytes())
                         );
                     }
                     None => {

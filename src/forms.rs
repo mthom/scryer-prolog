@@ -1087,13 +1087,13 @@ impl HeapCellValue {
                 hasher.write_usize(2);
             }
             (HeapCellValueTag::Cons, cons_ptr) => {
-                let signed_int_hasher = |hasher: &mut H, sign, words: &[u64]| {
+                let signed_int_hasher = |hasher: &mut H, sign, words: &[dashu::integer::Word]| {
                     if matches!(sign, dashu::base::Sign::Negative) {
                         hasher.write_i8(-1);
                     }
 
                     for word in words.iter().copied() {
-                        hasher.write_u64(word);
+                        hasher.write_u64(u64::from(word));
                     }
                 };
 
